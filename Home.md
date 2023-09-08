@@ -6,29 +6,39 @@ Welcome to the pdf-component-vue wiki!
 npm install pdf-component-vue
 ~~~~~~
 
-We are creating an up-to-date PDFJS-based Vue JS component.  This component is primarily for rendering tiles (i.e. PDF pages) in a `grid` or `flex` layout. 
- It is not a (full-blown) viewer, but could be used to make one.
+This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering tiles (i.e. PDF pages) in a `grid` or `flex` layout. It is not a (full-blown) viewer, but could be used to make one.
 
-## PDFJS
+## `pdfjs`
 
-Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package
+Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
 
 Currently targeting `3.10.111`.  This should match the badge displayed below.
 
 [![npm version](https://badge.fury.io/js/pdfjs-dist.svg)](https://badge.fury.io/js/pdfjs-dist)
 
+### Unbound `pdfjs`
+
+Depending on factors, we may release a package that has `pdfjs` as a `peerDependency` to further reduce package size, and allow you to control what version of `pdfjs` to use and how to deploy it in your application.  Bundling `pdfjs` inside our package accounts for about 3MB, quite a lot!
+
 ## Goals
 
 * CSS-agnostic, but biased towards `grid` and `flex` treatment.
-  * Allow you to control the styles used for all major layout elements.
+  * You control the styles used for all major layout elements.
 * Lots of `$emit` for flexibility on the consumer.
 * Leverage `slot` for content injection.
-* "Smart" page management OOTB.
+* Page management baked-in.
   * Only render pages that are visible to user.
 * Real-time scrolling via `IntersectionObserver`.
-* "Smart" page sizing based on containing element.
-* "Smart" resizing via `ResizeObserver`.
+* Page tile sizing based on containing element.
+* Resizing baked in via `ResizeObserver`.
 
 ## Not Goals
 
 * Be a PDF viewer.
+* Support down-level browsers.
+  * `pdfjs` has a `legacy` package *we are not using it!*
+* Support legacy module formats, e.g. `umd`.
+  * The same browsers that don't need legacy support also support native ES modules.
+  * Package is smaller.
+* Typescript support.
+  * Accepting PR from anyone who wants to add it.
