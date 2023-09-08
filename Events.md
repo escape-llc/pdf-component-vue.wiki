@@ -1,0 +1,1 @@
+Document the various `emit` events.
