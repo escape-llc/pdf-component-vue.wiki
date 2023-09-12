@@ -8,10 +8,64 @@ Certain aspects of your CSS depend on the size mode you are using:
 
 Typically you set the size mode's dimension (e.g. `width`) to a finite value, e.g. `120px` or `100%` and the opposing dimension to `auto`.
 
+## Use `:deep`
+In order to get `scoped` styles applied to "interior" elements of the layout, you must use the `:deep` operator on your CSS for the page container and individual page elements.  Failure to do this causes the CSS to not get applied.  Alternatively you may use un-scoped styles and not `:deep`.
+
+~~~~~~
+:deep(.page-container) {
+	display: grid;
+	grid-template-columns: 100%;
+	grid-template-rows: 100%;
+	background: transparent;
+	margin:auto;
+	box-sizing: content-box;
+	box-shadow: 0 1px 4px 2px rgba(0, 0, 0, 0.25);
+	overflow: hidden;
+	height: 100%;
+}
+~~~~~~
+
+## `box-sizing`
+Depending on your needs, you may use wither `content-box` or `border-box` for the CSS `box-sizing` attribute.  If you plan to manipulate the border CSS, you should use `content-box` so the border is not included.  See Demo 3 for details.
+
 ## Document Container
 This element is the top-level container, and this is where you define your CSS `grid` properties.
 
 The HTML `class` attribute is treated as passthrough; the component does not interpret it or attempt to set the `class` on the top-level HTML element in the template.
+
+### `WIDTH` Mode
+The following CSS demonstrates how to set up the document container.
+
+~~~~~~
+.document-container {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr;
+	row-gap: .5rem;
+	margin: auto;
+	margin-bottom: 2rem;
+	box-sizing: border-box;
+	height: auto;
+	width:80vw;
+}
+~~~~~~
+
+### `HEIGHT` Mode
+The following CSS demonstrates how to set up the document container.
+
+~~~~~~
+.document-container {
+	display: grid;
+	grid-template-columns: repeat(3,33%);
+	grid-template-rows: repeat(2,50%);
+	row-gap: .5rem;
+	column-gap: .5rem;
+	margin: auto;
+	box-sizing: border-box;
+	height: 70vh;
+	width: 80vw;
+}
+~~~~~~
 
 ## Page Container
 Each page container occupies a grid cell in your `grid` layout.  There is a slot for additional content you can place in the cell, e.g. the page label.
@@ -28,4 +82,13 @@ This is the only place where `pdfjs` leaks through.  You must style the page "st
 * Text Layer
 * Annotation Layer
 
-These 3 HTML elements must stack directly on top of each other.  Other components use the `position` CSS for this, but we choose to leverage the CSS `grid` ability to do this simply by assigning all layers to the same grid cell.
+These 3 HTML elements must stack directly on top of each other.  Other's components use the `position` CSS for this, but we leverage the CSS `grid` ability to do this simply by assigning all layers to the same grid cell.
+
+~~~~~~
+:deep(.page-stack) {
+	grid-area: 1 / 1 / 1 / 1 !important;
+	box-sizing: content-box;
+	background: transparent;
+	width:100%;
+}
+~~~~~~
