@@ -26,7 +26,7 @@ In order to get `scoped` styles applied to "interior" elements of the layout, yo
 ~~~~~~
 
 ## `box-sizing`
-Depending on your needs, you may use wither `content-box` or `border-box` for the CSS `box-sizing` attribute.  If you plan to manipulate the border CSS, you should use `content-box` so the border is not included.  See Demo 3 for details.
+Depending on your needs, you may use either `content-box` or `border-box` for the CSS `box-sizing` attribute.  If you plan to manipulate the border CSS, you should use `content-box` so the border is not included.  See Demo 3, which "highlights" the selected page via CSS.
 
 ## Document Container
 This element is the top-level container, and this is where you define your CSS `grid` properties.
@@ -51,7 +51,7 @@ The following CSS demonstrates how to set up the document container.
 ~~~~~~
 
 ### `HEIGHT` Mode
-The following CSS demonstrates how to set up the document container.
+The following CSS demonstrates how to set up the document container.  This style from Demo 2 sets up a 2-row by 3-column grid with fixed size.
 
 ~~~~~~
 .document-container {
