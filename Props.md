@@ -27,13 +27,13 @@ Sets the page management configuration.
 > This property is *reactive*.
 
 ## scale (`Number`)
-Document scale.
+Desired ratio of canvas size to document size.
 
 > This property is *reactive*.
 > Not implemented at this time.
 
 ## rotation (`Number`)
-Document rotation in degrees.  Must be multiple of 90 degrees.
+Document rotation in degrees.  Must be multiple of 90 degrees.  Each page MAY be rotated independently; it is combined with this value.
 
 > This property is *reactive*.
 > Not implemented at this time.
