@@ -48,8 +48,6 @@ Path for annotation icons, including trailing slash.
 ## annotationLayer (`Boolean`)
 Whether to render the given layer.  Not every document contains text or annotations.
 
-> This property is *reactive*.
-
 ## pageContainerClass (`String`, `Function`)
 The CSS class(es) to apply to each page container element.  If `Function` it is passed the page info.  You must use `:deep` with scoped CSS.
 
