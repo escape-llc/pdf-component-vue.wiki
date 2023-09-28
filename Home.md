@@ -10,6 +10,8 @@ This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering ti
 
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/528e064b-de59-42a3-a872-6b68d4edf744)
 
+![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/281a397a-0cb9-4123-95c1-5d62e5268030)
+
 ## `pdfjs`
 
 Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
