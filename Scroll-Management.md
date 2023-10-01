@@ -4,4 +4,4 @@ You **must** invoke scroll management from within the `loaded` event.  Your comp
 
 Once this step is complete, the component establishes an `IntersectionObserver` and emits `visible-pages` events back to you.  You **should** respond to these by setting the `pageManagement` prop to an appropriate instance of `PageManagement_UpdateRange` that covers the visible pages, plus some "extra" so the user does not see pages "pop in" as they enter the visible region.
 
-See Demo 4 for how this is done.  It uses reactivity and `computed` to keep the `pageManagement` set as needed.  It also demonstrates how to use multiple instances of the component to create a viewer-like experience.  For extra credit, we also render the document outline if present.
+See Demo 4 for how this is done.  It uses reactivity and `computed` to keep the `pageManagement` set as needed.  It also demonstrates how to use multiple instances of the component. We create a viewer-like experience, with scrolling thumbnails and a full-page view.  For extra credit, we also render the document outline if present.
