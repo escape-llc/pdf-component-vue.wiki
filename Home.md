@@ -16,7 +16,7 @@ This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering ti
 
 Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
 
-Currently targeting `3.10.111`.  This should match the badge displayed below.
+Package `0.1.0` targets `3.10.174`.  This should match the badge displayed below.
 
 [![npm version](https://badge.fury.io/js/pdfjs-dist.svg)](https://badge.fury.io/js/pdfjs-dist)
 
