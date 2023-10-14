@@ -1,6 +1,8 @@
 Welcome to the pdf-component-vue wiki!
 
 [![npm version](https://badge.fury.io/js/pdf-component-vue.svg)](https://badge.fury.io/js/pdf-component-vue)
+![workflow](https://github.com/escape-llc/pdf-component-vue/actions/workflows/node.js.yml//badge.svg)
+![codeql](https://github.com/escape-llc/pdf-component-vue/actions/workflows/github-code-scanning/codeql/badge.svg)
 
 ~~~~~~
 npm install pdf-component-vue
