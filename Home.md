@@ -8,9 +8,15 @@ npm install pdf-component-vue
 
 This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering tiles (i.e. PDF pages) in a `grid` or `flex` layout. It is not a (full-blown) viewer, but could be used to make one.
 
+### Faux Viewer Demo
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/528e064b-de59-42a3-a872-6b68d4edf744)
 
+### Tile Navigation Demo
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/281a397a-0cb9-4123-95c1-5d62e5268030)
+
+### Page Management Demo
+![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/1eabe935-182b-4288-9e82-de53274dd1a2)
+
 
 ## `pdfjs`
 
