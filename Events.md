@@ -33,7 +33,7 @@ The data is the `Error` that occurred.
 Emitted when all pages are rendered.
 
 ### Data
-The data is the list of pages rendered.
+The data is an `Array` of page info rendered.
 
 ## Render Failed (`@render-failed`)
 Emitted when there is an error during the rendering process.
@@ -57,7 +57,7 @@ The data is the `Error` that occurred.
 Emitted when clicking on a page container `div`.
 
 ### Data
-The data is the page information clicked.
+The data is the page info clicked.
 
 ## Internal Link Click (`@internal-link-click`)
 Emitted from `pdfjs` when clicking on an "internal" PDF link, i.e. a link that is not "external".
@@ -66,16 +66,16 @@ Emitted from `pdfjs` when clicking on an "internal" PDF link, i.e. a link that i
 The data is the page number clicked.
 
 ## Visible Pages (`@visible-pages`)
-Emitted when `scrollManagement` is engaged.
+Emitted when `scrollConfiguration` is engaged.
 
 ### Data
-The data is an `Array` of page information for visible pages tracked by the `IntersectionObserver`.
+The data is an `Array` of page info for visible pages tracked by the `IntersectionObserver`.
 
 ## Resize Pages (`@resize-pages`)
-Emitted when `resizeManagement` is engaged.
+Emitted when `resizeConfiguration` is engaged.
 
 ### Data
-The data is an `Array` of page information for resized pages tracked by the `ResizeObserver`.
+The data is an `Array` of page info for resized pages tracked by the `ResizeObserver`.
 
 * `page` the page information.
 * `di` delta inline direction size change.
