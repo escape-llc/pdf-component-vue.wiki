@@ -1,5 +1,7 @@
 To engage the auto-resize features, you must supply an instance of `ResizeConfiguration` to the `resizeConfiguration` prop, before the first render of DOM elements, on or before the `@loaded` event.
 
+When activated, the component manages a `ResizeObserver` to `$emit` information back via `@resize-pages`.  You are not required to handle this event if you accept the default action (see below).
+
 * `deltaInline` how many pixel change to tolerate before triggering.
 * `deltaBlock` how many pixel change to tolerate before triggering.
 * `triggerTime` how many MS to defer before triggering.
