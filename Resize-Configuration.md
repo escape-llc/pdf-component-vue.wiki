@@ -1,3 +1,5 @@
+> Available in `0.3.0` and later.
+
 To engage the auto-resize features, you must supply an instance of `ResizeConfiguration` to the `resizeConfiguration` prop, before the first render of DOM elements, on or before the `@loaded` event.
 
 When activated, the component manages a `ResizeObserver` to `$emit` information back via `@resize-pages`.  You are not required to handle this event if you accept the default action (see below).
