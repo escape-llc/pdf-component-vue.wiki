@@ -26,6 +26,18 @@ Sets the page management configuration.
 
 > This property is *reactive*.
 
+## resizeConfiguration (`ResizeConfiguration`)
+Sets the resize configuration.  The component uses an internal `ResizeObserver` to track.
+
+> This property is only checked during DOM Changeover operations.
+
+## scrollConfiguration (`ScrollConfiguration`)
+Sets the scrolling configuration.  The component uses an internal `IntersectionObserver` to track.
+
+> This property is only checked during DOM Changeover operations.  You must use an appropriate DOM element for scroll tracking, i.e. the one handling the `overflow`.
+
+The easiest way to accomplish this is to handle the `@loaded` emit and then set the `scrollConfiguration` at this time; see the Faux Viewer demo for details.
+
 ## scale (`Number`)
 Desired ratio of canvas size to document size.
 
