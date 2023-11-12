@@ -11,7 +11,7 @@ During the component's lifecycle, there are specific times that the DOM updates 
 
 Unless you are using the `tileConfiguration` and "paging" the DOM established from initial load remains static, e.g. you rendered the entire document.  The resize and scroll features only update the existing DOM, e.g. element attributes.
 
-In either case, the component uses the `vue` method `nextTick` at a specific point, called the "DOM Switchover" so-called because `vue` will examine the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template.
+In either case, the component uses the `vue` method `nextTick` at a specific point, "DOM Switchover" because `vue` examines the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template`.  These in turn drive the "zone" transitions etc.
 
 This is also the event where any "observers" have their bookkeeping managed as well.  This is also the time the `xxxConfiguration` props are used for `resize` and `scroll` these are *not* reactive.
 
