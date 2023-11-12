@@ -2,6 +2,21 @@ This page documents the component's properties.
 
 A property labeled as "reactive" means the component uses `$watch` on the property, and recalculates the rendering upon change.
 
+## HTML DOM Updates
+
+During the component's lifecycle, there are specific times that the DOM updates (specifically DOM element list):
+
+* Initial load (setting the `source`) render pass establishes the initial list of rendered pages.
+* When the `pageManagement` prop changes, triggers a render pass establishes (another) list of rendered pages.  Zone transitions can trigger page DOM mount/unmount.
+
+Unless you are using the `tileConfiguration` and "paging" the DOM established from initial load remains static, e.g. you rendered the entire document.  The resize and scroll features only update the existing DOM, e.g. element attributes.
+
+In either case, the component uses the `vue` method `nextTick` at a specific point, called the "DOM Switchover" so-called because `vue` will examine the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template.
+
+This is also the event where any "observers" have their bookkeeping managed as well.  This is also the time the `xxxConfiguration` props are used for `resize` and `scroll` these are *not* reactive.
+
+Props noted as "reactive" do trigger a render cycle, which may or may not cause DOM update.
+
 ## id (`String`)
 The DOM `id` of the document container element.  Also used to create DOM `id` of each page container element.
 
