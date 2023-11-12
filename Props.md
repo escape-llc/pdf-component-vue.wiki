@@ -7,9 +7,10 @@ A property labeled as "reactive" means the component uses `$watch` on the proper
 During the component's lifecycle, there are specific times that the DOM updates (specifically DOM element list):
 
 * Initial load (setting the `source`) render pass establishes the initial list of rendered pages.
-* When the `pageManagement` prop changes, triggers a render pass establishes (another) list of rendered pages.  Zone transitions can trigger page DOM mount/unmount.
+* When any "reactive" prop (like `pageManagement`) prop changes, triggers a render pass establishes (another) list of rendered pages.  Zone transitions can trigger page DOM mount/unmount.
+* A page transitioning to `HOT` causes text and/or annotation layers to mount/unmount if configured.
 
-Unless you are using the `tileConfiguration` and "paging" the DOM established from initial load remains static, e.g. you rendered the entire document.  The resize and scroll features only update the existing DOM, e.g. element attributes.
+Unless you are using the `tileConfiguration` and "paging" the DOM (element list) established from initial load remains static, e.g. you rendered the entire document.  The resize and scroll features only update the existing DOM, e.g. element attributes.
 
 In either case, the component uses the `vue` method `nextTick` at a specific point, "DOM Switchover" because `vue` examines the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template`.  These in turn drive the "zone" transitions etc.
 
