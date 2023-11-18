@@ -46,6 +46,7 @@ Depending on factors, we may release a package that has `pdfjs` as a `peerDepend
 * Real-time scrolling via `IntersectionObserver`.
 * Page tile sizing based on containing element.
 * Resizing baked in via `ResizeObserver`.
+* Be `ref`-free; all interactions are via props and `emit` events.
 
 ## Not Goals
 
