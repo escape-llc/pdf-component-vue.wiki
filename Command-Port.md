@@ -16,3 +16,14 @@ Commands are expected to be `async` so they are `await`ed.  When the `execute` m
 * etc.
 
 This is enough to provide an open-ended way to perform operations with `pdfjs`.
+
+## Timing
+
+When you can successfully execute a command is a consideration:
+
+* `loaded` if you want to do stuff with the `pdfjs` document.
+  * Commands submitted here are executed before the DOM is rendered, because load is `async`.
+  * If you are updating "independent" UI elements, this is just fine.
+* `rendered` if you want to do stuff with DOM elements.
+  * The DOM is established when this `emit`s, so it is valid to access the elements.
+  * If you want to position to a specific page, this is the earliest opportunity.
