@@ -44,14 +44,30 @@ The data is the `Error` that occurred.
 ## Printed (`@printed`)
 Emitted after printing has completed.
 
+> Removed in `0.4.0` and replaced with `@command-complete` emit.
+
 ### Data
 The data is the (hidden) `iframe` generated.
 
 ## Print Failed (`@print-failed`)
 Emitted when there is an error during the printing process.
 
+> Removed in `0.4.0` and replaced with `@command-complete` emit.
+
 ### Data
 The data is the `Error` that occurred.
+
+## Command Complete (`@command-complete`)
+Emitted when a `Command` submitted to the `commandPort` has completed.
+
+> Added in `0.4.0`.
+
+### Data
+Provides completion information.
+
+* `ok` boolean - `true` on success `false` on error.
+* `command` Command - the `Command` instance completed.
+* `result` any|Error - the return value from `Command.execute` (if any) or the `Error` if there was an exception.
 
 ## Page Click (`@page-click`)
 Emitted when clicking on a page container `div`.
