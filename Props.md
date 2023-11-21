@@ -54,6 +54,15 @@ Sets the scrolling configuration.  The component uses an internal `IntersectionO
 
 The easiest way to accomplish this is to handle the `@loaded` emit and then set the `scrollConfiguration` at this time; see the Faux Viewer demo for details.
 
+## commandPort (`Command`)
+Submit a `Command` for execution.  Uses `setTimeout` to execute on a new unit-of-work.
+
+Each `Command` execution emits `@command-complete` with the outcome.
+
+> This property is *reactive*.
+
+> Added in `0.4.0`
+
 ## scale (`Number`)
 Desired ratio of canvas size to document size.
 
