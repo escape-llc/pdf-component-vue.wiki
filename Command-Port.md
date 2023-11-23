@@ -21,6 +21,8 @@ This is enough to provide an open-ended way to perform operations with `pdfjs`.
 
 The return of the `execute` is captured and sent back via an `emit` of `command-complete`, along with status and error information, if any.  You must handle this event and process the result at that time.  Your handler must be able to fulfill any commands you submit to it.
 
+If there is no `return` then `undefined` is sent as the result.
+
 ## Timing
 
 When you can successfully execute a command is a consideration:
