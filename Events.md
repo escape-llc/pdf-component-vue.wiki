@@ -98,3 +98,9 @@ The data is an `Array` of page info for resized pages tracked by the `ResizeObse
 * `db` delta block direction size change.
 * `upsize` whether element is increasing in size from previous.
 * `redrawCanvas` settable by receiver; set to `true` to redraw the `canvas` layer.
+
+## Resize Complete (`@resize-complete`)
+After all the resize logic has completed, this event is emitted.
+
+### Data
+The data is an `Array` of page info similar to that sent with `@resize-pages`, but with the updated `scale`.
