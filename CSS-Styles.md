@@ -22,11 +22,15 @@ In order to get `scoped` styles applied to "interior" elements of the layout, yo
 	box-shadow: 0 1px 4px 2px rgba(0, 0, 0, 0.25);
 	overflow: hidden;
 	height: 100%;
+	contain: content;
 }
 ~~~~~~
 
 ## `box-sizing`
 Depending on your needs, you may use either `content-box` or `border-box` for the CSS `box-sizing` attribute.  If you plan to manipulate the border CSS, you should use `content-box` so the border is not included.  See Demo 3, which "highlights" the selected page via CSS.
+
+## CSS Containment
+To provide additional performance hint to the browser, you should add the `contain: content` to your CSS for page containers (see above).
 
 ## Document Container
 This element is the top-level container, and this is where you define your CSS `grid` properties.
@@ -76,13 +80,13 @@ You must style the page container as a one-by-one `grid`.
 The component creates the HTML `id` attribute for each page container, using the `id` prop and the page number, e.g. `my-pdf-page-N`.  The most convenient use of these is for "fragment" navigation to a specific page, which preserves the history stack for the user.
 
 ## Page Stack
-This is the only place where `pdfjs` leaks through.  You must style the page "stack":
+This is the only place where `pdfjs` leaks through.  You **should** style the page "stack" as a one-by-one `grid` (see below).
 
-* Page Image
+* Canvas Layer
 * Text Layer
 * Annotation Layer
 
-These 3 HTML elements must stack directly on top of each other.  Other's components use the `position` CSS for this, but we leverage the CSS `grid` ability to do this simply by assigning all layers to the same grid cell.
+These 3 HTML elements **must** stack _directly on top of each other_.  Other's components use the `position` CSS for this, but we leverage the CSS `grid` ability to do this simply by assigning all layers to the same grid cell.
 
 ~~~~~~
 :deep(.page-stack) {
