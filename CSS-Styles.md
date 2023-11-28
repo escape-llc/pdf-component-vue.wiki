@@ -38,7 +38,7 @@ This element is the top-level container, and this is where you define your CSS `
 The HTML `class` attribute is treated as passthrough; the component does not interpret it or attempt to set the `class` on the top-level HTML element in the template.
 
 ### `WIDTH` Mode
-The following CSS demonstrates how to set up the document container.
+When you want the CSS `height` to be `auto` (calculated from aspect ratio and width), use `WIDTH` mode.  The following CSS demonstrates how to set up the document container.
 
 ~~~~~~
 .document-container {
@@ -55,7 +55,7 @@ The following CSS demonstrates how to set up the document container.
 ~~~~~~
 
 ### `HEIGHT` Mode
-The following CSS demonstrates how to set up the document container.  This style from Demo 2 sets up a 2-row by 3-column grid with fixed size.
+When you want to present a fixed grid or other layout where the height is finite (not `auto`) and width calculated from aspect ratio and the container's height, use `HEIGHT` mode.  The following CSS demonstrates how to set up the document container.
 
 ~~~~~~
 .document-container {
@@ -70,6 +70,8 @@ The following CSS demonstrates how to set up the document container.  This style
 	width: 80vw;
 }
 ~~~~~~
+
+This style from Demo 2 sets up a 2-row by 3-column grid with fixed size.
 
 ## Page Container
 Each page container occupies a grid cell in your `grid` layout.  There is a slot for additional content you can place in the cell, e.g. the page label.
