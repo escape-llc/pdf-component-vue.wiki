@@ -1,3 +1,5 @@
+> Available in `0.4.0` and later.
+
 To facilitate "doing stuff" with the component, most providers resort to methods you can access via a `ref` to the component.  Since one of our goals is to be `ref`-less, we must provide an equivalent mechanism.
 
 > It is important not to retain a reference to any `pdfjs` objects, especially if it is "converted" to being reactive!
