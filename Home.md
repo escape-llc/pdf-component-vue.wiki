@@ -76,11 +76,12 @@ Depending on factors, we may release a package that has `pdfjs` as a `peerDepend
 * Opt-in feature model.
   * Activate only the features you need via props.
 * Page (container) sizing based on containing element.
-* OOTB Page management.
-  * Only render pages that are visible to user.
+* OOTB Page Management.
+  * Render only the pages visible to the user.
 * OOTB Real-time scrolling via `IntersectionObserver`.
 * OOTB Resizing via `ResizeObserver`.
 * Be `ref`-free; all interactions are via props and `emit` events.
+* Be on the latest builds of dependencies and toolchain.
 
 ## Not Goals
 
