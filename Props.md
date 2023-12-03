@@ -18,9 +18,9 @@ This is also the event where any "observers" have their bookkeeping managed as w
 
 Props noted as "reactive" do trigger a render cycle, which may or may not cause DOM update.
 
-Notes:
-* D - property is only checked during DOM Changeover operations.
+### Notes
 * R - property is reactive.
+* D - property is only checked during DOM Changeover operations.
 * N - Not implemented at this time.
 
 | Name     | Type   | Note  | Description |
