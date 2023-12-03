@@ -22,7 +22,7 @@ Most of the events that refer to page information have the same structure:
 | Render Failed | `@render-failed` | `Error` that occurred. | Emitted when there is an error during the rendering process. |
 | Printed       | `@printed` | The data is the (hidden) `iframe` generated. | Emitted after printing has completed. Removed in `0.4.0` and replaced with `@command-complete` emit. |
 | Print Failed  | `@print-failed` | `Error` that occurred. | Emitted when there is an error during the printing process. Removed in `0.4.0` and replaced with `@command-complete` emit. |
-| Command Complete | `@command-complete` |   | Emitted when a `Command` submitted to the `commandPort` has completed.  Added in `0.4.0`. |
+| Command Complete | `@command-complete` | See below. | Emitted when a `Command` submitted to the `commandPort` has completed.  Added in `0.4.0`. |
 | Page Click       | `@page-click` | Page Info clicked. | Emitted when clicking on a page container `div`. |
 | Internal Link Click | `@internal-link-click` | Page number clicked. | Emitted from `pdfjs` when clicking on an "internal" PDF link, i.e. a link that is not "external". |
 | Visible Pages | `@visible-pages` | `Array` of page info for visible pages tracked by the `IntersectionObserver`. | Emitted when `scrollConfiguration` is engaged. |
