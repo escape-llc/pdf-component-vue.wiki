@@ -9,6 +9,7 @@ Most of the events that refer to page information have the same structure:
 * `pageNumber` - the 1-relative page number.
 * `gridRow` - the CSS `grid-row` value; may be `undefined`.
 * `gridColumn` - the CSS `grid-column` value; may be `undefined`.
+* `scale` - the rendered scale factor.
 * `originalEvent` - the DOM `Event` that caused this event; `undefined` if not caused by a DOM event.
 
 ## Progress (`@progress`)
