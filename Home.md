@@ -17,12 +17,42 @@ This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering ti
 The demo app that is part of the repo presents some common use cases.  Below are sample screen captures.
 
 ### Faux Viewer Demo
+
+Demonstrates:
+
+* loading a local PDF of your choice into two instances of the component: one for the sidebar, and one for the main page view.
+* `WIDTH` mode on the sidebar, `HEIGHT` mode on the main page view.
+* the Command Port.
+  * document outline
+  * document navigation
+* unwrapping the PDF outline if available, and binding it to a third-party treeview UI.
+* Scroll Management (sidebar).
+* manage the "selected page" and "go to" a page.
+  * by clicking the sidebar.
+  * by clicking the outline.
+
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/528e064b-de59-42a3-a872-6b68d4edf744)
 
 ### Tile Navigation Demo
+
+Demonstrates:
+
+* `HEIGHT` mode.
+* Page Management.
+* Tile Configuration for a 2-by-3 tile grid.
+* "Scrolling" the start tile.
+
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/281a397a-0cb9-4123-95c1-5d62e5268030)
 
 ### Page Management Demo
+
+Demonstrates:
+
+* `HEIGHT` mode.
+* Tile Configuration for a 4-by-4 tile grid.
+* Page Management zones `HOT` and `WARM`.
+* manage the "selected page" and update Page Management.
+
 ![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/1eabe935-182b-4288-9e82-de53274dd1a2)
 
 
