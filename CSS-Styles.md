@@ -8,6 +8,9 @@ Certain aspects of your CSS depend on the size mode you are using:
 
 Typically you set the size mode's dimension (e.g. `width`) to a finite value, e.g. `120px` or `100%` and the opposing dimension to `auto`.
 
+## Use Scoped CSS
+Everything is geared to work with scoped CSS.  Failure to use `style scoped` may result in your CSS not being correctly applied to the generated DOM elements.
+
 ## Use `:deep`
 In order to get `scoped` styles applied to "interior" elements of the layout, you must use the `:deep` operator on your CSS for the page container and individual page elements.  Failure to do this causes the CSS to not get applied.  Alternatively you may use un-scoped styles and not `:deep`.
 
