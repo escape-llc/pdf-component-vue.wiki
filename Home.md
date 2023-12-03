@@ -40,15 +40,17 @@ Depending on factors, we may release a package that has `pdfjs` as a `peerDepend
 
 ## Goals
 
-* CSS-agnostic, but biased towards `grid` and `flex` treatment.
+* Bring-your-own-grid CSS layout.
   * You control the styles used for all major layout elements.
 * Lots of `$emit` for flexibility on the consumer.
 * Leverage `slot` for content injection.
-* Page management baked-in.
+* Opt-in feature model.
+  * Activate only the features you need via props.
+* Page (container) sizing based on containing element.
+* OOTB Page management.
   * Only render pages that are visible to user.
-* Real-time scrolling via `IntersectionObserver`.
-* Page tile sizing based on containing element.
-* Resizing baked in via `ResizeObserver`.
+* OOTB Real-time scrolling via `IntersectionObserver`.
+* OOTB Resizing via `ResizeObserver`.
 * Be `ref`-free; all interactions are via props and `emit` events.
 
 ## Not Goals
@@ -59,5 +61,6 @@ Depending on factors, we may release a package that has `pdfjs` as a `peerDepend
 * Support legacy module formats, e.g. `umd`.
   * The same browsers that don't need legacy support also support native ES modules.
   * Package is smaller.
-* Typescript support.
+* Support legacy build processes, e.g. other than `vite`.
+* Support Typescript.
   * Accepting PR from anyone who wants to add it.
