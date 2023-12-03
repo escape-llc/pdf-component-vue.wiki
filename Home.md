@@ -30,7 +30,7 @@ The demo app that is part of the repo presents some common use cases.  Below are
 
 Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
 
-Package `0.2.0` targets `3.11.174`.  This should match the badge displayed below.
+Package `0.4.0` targets `3.11.174`.
 
 [![npm version](https://badge.fury.io/js/pdfjs-dist.svg)](https://badge.fury.io/js/pdfjs-dist)
 
