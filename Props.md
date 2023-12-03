@@ -85,8 +85,10 @@ Path for annotation icons, including trailing slash.
 ## annotationLayer (`Boolean`)
 Whether to render the given layer.  Not every document contains text or annotations.
 
-## pageContainerClass (`String`, `Function`)
+## pageContainerClass (`String`, `Object`, `Array`, `Function`)
 The CSS class(es) to apply to each page container element.  If `Function` it is passed the page info.  You must use `:deep` with scoped CSS.
+
+> This property has the same semantics as the `:class` property.  If `Function` it may return any value compatible with `:class` semantics.
 
 ## canvasClass (`String`)
 ## textLayerClass (`String`)
