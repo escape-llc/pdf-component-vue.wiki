@@ -12,7 +12,7 @@ The events that refer to "Page Info" have the same structure:
 * `scale` - the rendered scale factor.
 * `originalEvent` - the DOM `Event` that caused this event; `undefined` if not caused by a DOM event.
 
-> This object is **not reactive**.  The properties are not `ref`s.
+> Page Info is **not reactive**.  The properties are not `ref`s.
 
 ## Table of Events
 
