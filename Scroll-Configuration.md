@@ -10,6 +10,6 @@ You **must** invoke scroll management between after mounting (`$el` is valid) or
 
 As long as the `IntersectionObserver` continues to send callbacks, the trigger is deferred.  Once callbacks stop, the trigger timeout fires and the `$emit` is made.
 
-Once this step is complete, the component establishes an `IntersectionObserver` and emits `visible-pages` events back to you.  You **should** respond to these by setting the `pageManagement` prop to an appropriate instance of `PageManagement_UpdateRange` that covers the visible pages, plus some "extra" so the user does not see pages "pop in" as they enter the visible region.
+Once engaged, the component emits `visible-pages` events back to you.  You **should** respond to these by setting the `pageManagement` prop to an appropriate instance of `PageManagement_UpdateRange` that covers the visible pages, plus some "extra" so the user does not see pages "pop in" as they enter the visible region.
 
 See Faux Viewer Demo for how this is done.  It uses reactivity and `computed` to keep the `pageManagement` set as needed.  It also demonstrates how to use multiple instances of the component. We create a viewer-like experience, with scrolling thumbnails and a full-page view.  For extra credit, we also render the document outline if present.
