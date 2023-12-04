@@ -19,3 +19,38 @@ If you must work with `pdfjs` objects, create a custom `Command` and submit it t
 Each major feature has a prop that configures it, e.g. Scroll Management.  These props are "reactive" but not "deep", meaning you must replace the entire instance for the component to respond correctly.  This is not usually a problem, because a feature's configuration is meant to be changed atomically (as a unit) not "piecemeal" (by property).
 
 The simplest way to handle this is using `computed` state that returns the feature configuration, built up from other reactive state.  See the demos for more details.
+
+## Event Timelines
+
+The component emits in specific sequences, depending on the reactive prop that initiates it.
+
+### Loading
+
+This timeline starts when you update the `source` prop with the location or contents of a PDF.
+
+* `watch(source)` - triggers the loading sequence.
+* `await` the `pdfjs` document `Promise`.
+* if success, `emit(loaded)`.
+* if `Error`, `emit(load-failed)`.
+* prepare the context for initial render.
+* DOM switchover.
+* if success, `emit(rendered)`.
+* on `Error`, `emit(render-failed)`.
+
+### Render
+
+This timeline starts subsequent to Loading when you update a reactive prop.
+
+* `watch(reactive-prop)` - triggers the render sequence.
+* prepare the context for incremental render.
+* DOM switchover.
+* if success, `emit(rendered)`.
+* on `Error`, `emit(render-failed)`.
+
+### Resize Observer
+
+This timeline starts subsequent to setting `scrollConfiguration` on the next DOM switchover.
+
+### Intersection Observer
+
+This timeline starts subsequent to.
