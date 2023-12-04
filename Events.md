@@ -38,12 +38,9 @@ The events that refer to "Page Info" have the same structure:
 * `command` Command - the `Command` instance completed.
 * `result` any|Error - the return value from `Command.execute` (if any) or the `Error` if there was an exception.
 
-### Resize Pages
+### Resize Pages and Resize Complete
 * `page` the page information.
 * `di` delta inline direction size change.
 * `db` delta block direction size change.
 * `upsize` whether element is increasing in size from previous.
 * `redrawCanvas` settable by receiver; set to `true` to redraw the `canvas` layer.
-
-### Resize Complete
-The data is an `Array` of page info similar to that sent with `@resize-pages`, but with the updated `scale`.
