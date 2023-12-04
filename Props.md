@@ -31,7 +31,7 @@ The overall DOM hierarchy is:
 
 All the "page" elements repeat for each page (`HOT` and `WARM`).
 
-When the `@rendered` is emitted, the DOM is "stable", meaning all the Page Container elements are rendered.  Whether any child elements are rendered depends on the "zone" and the text/annotation layer configuration.
+When the `@rendered` is emitted, the DOM is "stable", meaning all the Page Container elements (and pre/post slots) are rendered.  Whether any child elements are rendered depends on the "zone" and the text/annotation layer configuration.
 
 The DOM elements do not change until the `pageManagement` or `tileConfiguration` cause a change in page "zone" or the starting tile.  When this happens, `vue` uses its standard DOM reconciliation to mount/unmount Page Container elements.
 
