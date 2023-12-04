@@ -25,8 +25,9 @@ Demonstrates:
 * loading a local PDF of your choice into two instances of the component: one for the sidebar, and one for the main page view.
 * `WIDTH` mode on the sidebar, `HEIGHT` mode on the main page view.
 * the Command Port.
-  * document outline
-  * document navigation
+  * document outline (custom command)
+  * document navigation (ootb)
+  * print document (ootb)
 * unwrapping the PDF outline if available, and binding it to a third-party treeview UI.
 * Scroll Management (sidebar).
 * manage the "selected page" and "go to" a page.
