@@ -20,6 +20,10 @@ Each major feature has a prop that configures it, e.g. Scroll Management.  These
 
 The simplest way to handle this is using `computed` state that returns the feature configuration, built up from other reactive state.  See the demos for more details.
 
+## `async` and `await`
+
+Because the component makes heavy use of `async` and `await` and `Promise`, you **must** rely on the `emit` events for _timing of completion_ of key events, like `rendered` or `command-complete`.
+
 ## Event Timelines
 
 The component emits in specific sequences, depending on the reactive prop that initiates it.
@@ -49,8 +53,22 @@ This timeline starts subsequent to Loading when you update a reactive prop.
 
 ### Resize Observer
 
-This timeline starts subsequent to setting `scrollConfiguration` on the next DOM switchover.
+This timeline starts subsequent to setting `resizeConfiguration` on the next DOM switchover.
+
+* `ResizeObserver` callbacks occur.
+* Trigger timer expires once callbacks stop.
+* prepare the context for resize.
+* `emit(resize-pages)`
+* examine the `redrawCanvas` flags during the resize process.
+* `emit(resize-complete)` with the results.
 
 ### Intersection Observer
 
-This timeline starts subsequent to.
+This timeline starts subsequent to setting `scrollConfiguration` on the next DOM switchover.
+
+* `IntersectionObserver` callbacks occur.
+* Trigger timer expires once callbacks stop.
+* prepare the context for scrolling.
+* `emit(visible-pages)`
+* in your handler, prepare an instance of `PageManagement_UpdateRange` and assign it to the `pageManagement` prop.
+* because `pageManagement` is reactive, this begins a Render pass (see above).
