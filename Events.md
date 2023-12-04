@@ -8,10 +8,10 @@ The events that refer to "Page Info" have the same structure:
 | index | Number | the 0-relative page index in the list. |
 | state | Number |  the rendering state: `HOT`, `WARM`, `COLD`. |
 | pageNumber | Number | the 1-relative page number. |
-| gridRow | Number\|`undefined` | the CSS `grid-row` value; may be `undefined`. |
-| gridColumn | Number\|`undefined` | the CSS `grid-column` value; may be `undefined`. |
+| gridRow | Number\|`undefined` | the CSS `grid-row` value or `undefined`. |
+| gridColumn | Number\|`undefined` | the CSS `grid-column` value or `undefined`. |
 | scale | Number | the rendered scale factor. |
-| originalEvent | Event | the DOM `Event` that caused this event; `undefined` if not caused by a DOM event. |
+| originalEvent | `Event`\|`undefined` | the initiating DOM `Event` or `undefined` if not caused by a DOM event. |
 
 > Page Info is **not reactive**.  The properties are not `ref`s.
 
