@@ -16,6 +16,25 @@ This is also when "observers" have their bookkeeping managed.  The `xxxConfigura
 
 > A render cycle may or may not cause DOM updates.
 
+## DOM Elements and Stability
+
+The overall DOM hierarchy is:
+
+* Document Container
+  * Pre-page slot
+  * Page Container
+    * Canvas Layer (`HOT`,`WARM`)
+    * Text Layer (`HOT` and `textLayer`)
+    * Annotation Layer (`HOT` and `annotationLayer`)
+    * Page-overlay slot
+  * Post-page slot
+
+All the "page" elements repeat for each page (`HOT` and `WARM`).
+
+When the `@rendered` is emitted, the DOM is "stable", meaning all the Page Container elements are rendered.  Whether any child elements are rendered depends on the "zone" and the text/annotation layer configuration.
+
+The DOM elements do not change until the `pageManagement` or `tileConfiguration` cause a change in page "zone" or the starting tile.  When this happens, `vue` uses its standard DOM reconciliation to mount/unmount Page Container elements.
+
 ## Table of Props
 
 ### Notes
