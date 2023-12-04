@@ -2,15 +2,16 @@ Document the various `emit` events.
 
 ## Page Info
 The events that refer to "Page Info" have the same structure:
-
-* `id` - the page's DOM `id` attribute.
-* `index` - the 0-relative page index in the list.
-* `state` - the rendering state: `HOT`, `WARM`, `COLD`.
-* `pageNumber` - the 1-relative page number.
-* `gridRow` - the CSS `grid-row` value; may be `undefined`.
-* `gridColumn` - the CSS `grid-column` value; may be `undefined`.
-* `scale` - the rendered scale factor.
-* `originalEvent` - the DOM `Event` that caused this event; `undefined` if not caused by a DOM event.
+| Name | Type | Description |
+|------|------|-------------|
+| id | String | the page's DOM `id` attribute. |
+| index | Number | the 0-relative page index in the list. |
+| state | Number |  the rendering state: `HOT`, `WARM`, `COLD`. |
+| pageNumber | Number | the 1-relative page number. |
+| gridRow | Number\|`undefined` | the CSS `grid-row` value; may be `undefined`. |
+| gridColumn | Number\|`undefined` | the CSS `grid-column` value; may be `undefined`. |
+| scale | Number | the rendered scale factor. |
+| originalEvent | Event | the DOM `Event` that caused this event; `undefined` if not caused by a DOM event. |
 
 > Page Info is **not reactive**.  The properties are not `ref`s.
 
