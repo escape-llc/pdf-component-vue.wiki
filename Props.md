@@ -35,6 +35,10 @@ When the `@rendered` is emitted, the DOM is "stable", meaning all the Page Conta
 
 The DOM elements do not change until the `pageManagement` or `tileConfiguration` cause a change in page "zone" or the starting tile.  When this happens, `vue` uses its standard DOM reconciliation to mount/unmount Page Container elements.
 
+The Resize handling does not alter the DOM structure, it only updates element attributes, e.g., `style` or re-renders an existing `canvas` element.
+
+The Scroll handling may cause pages to transition to the `HOT` zone, which in turn may cause DOM updates, e.g., text and annotation layers are rendered.  Existing `canvas` elements are reused.
+
 ## Table of Props
 
 ### Notes
