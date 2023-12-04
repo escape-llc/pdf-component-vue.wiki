@@ -1,7 +1,7 @@
 Document the various `emit` events.
 
 ## Page Info
-Most of the events that refer to page information have the same structure:
+The events that refer to "Page Info" have the same structure:
 
 * `id` - the page's DOM `id` attribute.
 * `index` - the 0-relative page index in the list.
