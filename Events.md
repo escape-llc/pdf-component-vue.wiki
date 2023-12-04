@@ -35,13 +35,19 @@ The events that refer to "Page Info" have the same structure:
 | Resize Complete | `@resize-complete` | `Array` of page info similar to that sent with `@resize-pages`, but with the updated `scale`. See below. | After all the resize logic has completed. |
 
 ### Command Complete
-* `ok` boolean - `true` on success `false` on error.
-* `command` Command - the `Command` instance completed.
-* `result` any|Error - the return value from `Command.execute` (if any) or the `Error` if there was an exception.
+
+| Name | Type | Description |
+|------|------|-------------|
+| ok | boolean | `true` on success `false` on error. |
+| command | Command | the `Command` instance completed. |
+| result | any\|Error | the return value from `Command.execute` (if any) or the `Error` if there was an exception. |
 
 ### Resize Pages and Resize Complete
-* `page` the page information.
-* `di` delta inline direction size change.
-* `db` delta block direction size change.
-* `upsize` whether element is increasing in size from previous.
-* `redrawCanvas` settable by receiver; set to `true` to redraw the `canvas` layer.
+
+| Name | Type | Description |
+|------|------|-------------|
+| page | Page Info | the page information. |
+| di | Number | delta inline direction size change. |
+| db | Number | delta block direction size change. |
+| upsize | Boolean | whether element is increasing in size from previous. |
+| redrawCanvas | Boolean | settable by receiver; set to `true` to redraw the `canvas` layer. |
