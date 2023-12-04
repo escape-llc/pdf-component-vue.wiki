@@ -1,7 +1,5 @@
 This page documents the component's properties.
 
-A property labeled as "reactive" means the component uses `$watch` on the property, and recalculates the rendering upon change.
-
 ## HTML DOM Updates
 
 During the component's lifecycle, there are specific times that the DOM updates (specifically DOM element list):
@@ -12,16 +10,16 @@ During the component's lifecycle, there are specific times that the DOM updates 
 
 Unless you are using the `tileConfiguration` and "paging", the DOM (element list) established from initial load is static, e.g. it rendered the entire document.  The resize and scroll features only update the existing DOM, e.g. element attributes.
 
-In either case, the component uses the `vue` method `nextTick` at a specific point, "DOM Switchover" because `vue` examines the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template`.  These in turn drive the "zone" transitions etc.
+In either case, the component uses the `vue` method `nextTick` at a specific point, the "DOM Switchover" when `vue` examines the reactive state (page list) and mount/unmount elements as necessary.  The component tracks all these via `ref` in the `template`.  These in turn drive the "zone" transitions etc.
 
-This is also the event where any "observers" have their bookkeeping managed as well.  This is also the time the `xxxConfiguration` props are used for `resize` and `scroll` these are *not* reactive.
+This is also when "observers" have their bookkeeping managed.  The `xxxConfiguration` props are used for `resize` and `scroll` and are *not* reactive.
 
-Props noted as "reactive" do trigger a render cycle, which may or may not cause DOM update.
+> A render cycle may or may not cause DOM updates.
 
 ## Table of Props
 
 ### Notes
-* R - property is reactive.
+* R - property is reactive. The component uses `$watch` on the property, and re-renders upon change.
 * D - property is only checked during DOM Changeover operations.
 * N - Not implemented at this time.
 
