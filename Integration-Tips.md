@@ -25,8 +25,27 @@ The simplest way to handle this is using `computed` state that returns the featu
 Because the component makes heavy use of `async` and `await` and `Promise`, you **must** rely on the `emit` events for _timing of completion_ of key events, like `rendered` or `command-complete`.
 
 ## Custom CSS Variables
-Both `pdfjs` and the component make use of CSS variables.  In `0.5.0` these are declared in the CSS module via `@property`.
+Both `pdfjs` and the component make use of CSS variables.  These are calculated per page, as each page may have different dimensions.
 
+> In `0.5.0` these are declared in the CSS module via `@property`.
+
+|Variable |Used By |Description |
+|--------|-------|-----------|
+| --scale-factor | pdfjs | Scales the text and annotation layers. |
+| --scale-factor | component | Calculated per `sizeMode`.  Scales page container `div`, `canvas` and placeholder `div`. |
+| --viewport-width | component | Declares the dimensions of the `pdfjs` viewport. |
+| --viewport-height | component | Declares the dimensions of the `pdfjs` viewport. |
+| --page-width | component | Declares the dimensions of the `pdfjs` page element. |
+| --page-height | component | Declares the dimensions of the `pdfjs` page element. |
+
+These variables are very convenient; they allow for "invariant" size expressions, and are less expensive to update.  The Resize Demo shows this in action.
+
+The CSS Variables are updated at key points:
+
+* DOM Switchover
+  * If you are presenting a fixed set (all) pages, this happens exactly once.
+  * If you are using `tileConfiguration` this happens when you change the start tile.
+* Resize when `resizeConfiguration` is active
 
 ## Event Timelines
 
