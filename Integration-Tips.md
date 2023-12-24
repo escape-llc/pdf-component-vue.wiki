@@ -24,6 +24,10 @@ The simplest way to handle this is using `computed` state that returns the featu
 
 Because the component makes heavy use of `async` and `await` and `Promise`, you **must** rely on the `emit` events for _timing of completion_ of key events, like `rendered` or `command-complete`.
 
+## Custom CSS Variables
+Both `pdfjs` and the component make use of CSS variables.  In `0.5.0` these are declared in the CSS module via `@property`.
+
+
 ## Event Timelines
 
 The component emits in specific sequences, depending on the reactive prop that initiates it.
