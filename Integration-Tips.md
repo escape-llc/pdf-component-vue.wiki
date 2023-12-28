@@ -81,7 +81,7 @@ This timeline starts subsequent to setting the `commandPort` prop.
 * component owner sets the `commandPort` prop to an instance of `Command`.
 * `watch(commandPort)` - schedules the command via `setTimeout(...,0)`
 * `setTimeout` callback sets up the `CommandExecuteContext` and calls the `execute()` and `await`s the result.
-* result or `Error` are collected and reported via `emit(command-complete)`.
+* `emit(command-complete)` with the result or `Error`.
 
 ### Resize Observer
 
