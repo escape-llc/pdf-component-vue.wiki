@@ -74,6 +74,15 @@ This timeline starts subsequent to Loading when you update a reactive prop.
 * if success, `emit(rendered)`.
 * on `Error`, `emit(render-failed)`.
 
+### Command Port
+
+This timeline starts subsequent to setting the `commandPort` prop.
+
+* component owner sets the `commandPort` prop to an instance of `Command`.
+* `watch(commandPort)` - schedules the command via `setTimeout(...,0)`
+* `setTimeout` callback sets up the `CommandExecuteContext` and calls the `execute()` and `await`s the result.
+* result or `Error` are collected and reported via `emit(command-complete)`.
+
 ### Resize Observer
 
 This timeline starts subsequent to setting `resizeConfiguration` on the next DOM switchover.
