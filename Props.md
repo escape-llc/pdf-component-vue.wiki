@@ -50,12 +50,13 @@ The Scroll handling may cause pages to transition to the `HOT` zone, which in tu
 |----------|--------| :---: |-------------|
 | id       | String |      | The DOM `id` of the document container element.  Also used to create DOM `id` of each page container element. |
 | sizeMode | Number |      | Set the size mode used to render tiles.  Must be either `WIDTH` or `HEIGHT`. `WIDTH` - size tile to container width; height is calculated from aspect ratio. `HEIGHT` - size tile to container height; width is calculated from aspect ratio. |
+| renderMode | Number |   | Set the rendering mode for the page image.  Must be either `CANVAS` or `SVG`.<br>Added in `0.6.0`. |
 | source   | Object, String, URL, Uint8Array | R | Set the PDF source.  This is passed directly to `pdfjs` so it may be any type accepted by `pdfjs` for a document source. |
 | tileConfiguration | `TileConfiguration` | R | Set the tile configuration.  Leave unset for "continuous" pages. |
 | pageManagement  | `PageManagement` | R | Set the page management configuration. |
 | resizeConfiguration | `ResizeConfiguration` | D | Set the resize configuration.  The component uses an internal `ResizeObserver` to track. |
 | scrollConfiguration | `ScrollConfiguration` | D | Set the scrolling configuration.  The component uses an internal `IntersectionObserver` to track. Use an appropriate DOM element for scroll tracking, i.e. the one handling the `overflow`. The easiest way to accomplish this is to handle the `@loaded` emit and then set the `scrollConfiguration` at this time; see the Faux Viewer demo for details. |
-| commandPort | `Command` | R | Submit a `Command` for execution.  Uses `setTimeout` to execute on a new unit-of-work. Each `Command` execution emits `@command-complete` with the outcome. Added in `0.4.0` |
+| commandPort | `Command` | R | Submit a `Command` for execution.  Uses `setTimeout` to execute on a new unit-of-work. Each `Command` execution emits `@command-complete` with the outcome.<br>Added in `0.4.0` |
 | scale  | Number | RN | Desired ratio of canvas size to document size. |
 | rotation | Number | RN | Document rotation in degrees.  Must be multiple of 90 degrees.  Each page MAY be rotated independently; it is combined with this value. |
 | usePageLabels | Boolean `true` |  | Whether to obtain and use the PDF's page labels.  Not every document contains page labels.  If no labels are found, the page number is used. |
