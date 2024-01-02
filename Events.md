@@ -7,10 +7,12 @@ The events that refer to "Page Info" have the same structure:
 | id | String | the page's DOM `id` attribute. |
 | index | Number | the 0-relative page index in the list. |
 | state | Number |  the rendering state: `HOT`, `WARM`, `COLD`. |
+| error | Error\|`undefined` |  rendering error, if any; otherwise `undefined`.<br>Added in `0.6.0`. |
 | pageNumber | Number | the 1-relative page number. |
 | gridRow | Number\|`undefined` | the CSS `grid-row` value or `undefined`. |
 | gridColumn | Number\|`undefined` | the CSS `grid-column` value or `undefined`. |
 | scale | Number | the rendered scale factor. |
+| aspectRatio | Number | the page aspect ratio.<br>Added in `0.5.0`. |
 | originalEvent | `Event`\|`undefined` | the initiating DOM `Event` or `undefined` if not caused by a DOM event. |
 
 > Page Info is **not reactive**.  The properties are not `ref`s.
@@ -25,9 +27,9 @@ The events that refer to "Page Info" have the same structure:
 | Load Failed  | `@load-failed` | `Error` that occurred. | An error during the loading process. |
 | Rendered     | `@rendered` | `Array` of page info rendered. | All pages are rendered. |
 | Render Failed | `@render-failed` | `Error` that occurred. | An error during the rendering process. |
-| Printed       | `@printed` | The (hidden) `iframe` generated. | After printing has completed. Removed in `0.4.0` and replaced with `PrintDocument` and  `@command-complete` emit. |
-| Print Failed  | `@print-failed` | `Error` that occurred. | An error during the printing process. Removed in `0.4.0` and replaced with `PrintDocument` and  `@command-complete` emit. |
-| Command Complete | `@command-complete` | See below. | A `Command` submitted to the `commandPort` has completed.  Added in `0.4.0`. |
+| Printed       | `@printed` | The (hidden) `iframe` generated. | After printing has completed.<br>Removed in `0.4.0` and replaced with `PrintDocument` and  `@command-complete` emit. |
+| Print Failed  | `@print-failed` | `Error` that occurred. | An error during the printing process.<br>Removed in `0.4.0` and replaced with `PrintDocument` and  `@command-complete` emit. |
+| Command Complete | `@command-complete` | See below. | A `Command` submitted to the `commandPort` has completed.<br>Added in `0.4.0`. |
 | Page Click       | `@page-click` | Page Info clicked. | Clicking on a page container `div`. |
 | Internal Link Click | `@internal-link-click` | Page number clicked. | `pdfjs` when clicking on an "internal" PDF link, i.e. a link that is not "external". |
 | Visible Pages | `@visible-pages` | `Array` of page info for visible pages tracked by the `IntersectionObserver`. | `scrollConfiguration` is engaged. |
