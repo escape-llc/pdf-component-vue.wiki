@@ -7,7 +7,7 @@ The events that refer to "Page Info" have the same structure:
 | id | String | the page's DOM `id` attribute. |
 | index | Number | the 0-relative page index in the list. |
 | state | Number |  the rendering state: `HOT`, `WARM`, `COLD`. |
-| error | Error\|`undefined` |  rendering error, if any; otherwise `undefined`.<br>Added in `0.6.0`. |
+| error | `Error`\|`undefined` |  rendering error, if any; otherwise `undefined`.<br>Added in `0.6.0`. |
 | pageNumber | Number | the 1-relative page number. |
 | gridRow | Number\|`undefined` | the CSS `grid-row` value or `undefined`. |
 | gridColumn | Number\|`undefined` | the CSS `grid-column` value or `undefined`. |
