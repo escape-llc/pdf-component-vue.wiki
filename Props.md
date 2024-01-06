@@ -49,7 +49,7 @@ The Scroll handling may cause pages to transition to the `HOT` zone, which in tu
 | Name     | Type   | Note  | Description |
 |----------|--------| :---: |-------------|
 | id       | String |      | The DOM `id` of the document container element.  Also used to create DOM `id` of each page container element. |
-| sizeMode | Number |      | Set the size mode used to render tiles.  Must be either `WIDTH` or `HEIGHT`. `WIDTH` - size tile to container width; height is calculated from aspect ratio. `HEIGHT` - size tile to container height; width is calculated from aspect ratio. |
+| sizeMode | Number |      | Set the size mode used to render tiles.  Must be either `WIDTH` or `HEIGHT`.<br>`WIDTH` - size tile to container width; height is calculated from aspect ratio.<br>`HEIGHT` - size tile to container height; width is calculated from aspect ratio. |
 | renderMode | Number |   | Set the rendering mode for the page image.  Must be either `CANVAS` or `SVG`.<br>Added in `0.6.0`. |
 | source   | Object, String, URL, Uint8Array | R | Set the PDF source.  This is passed directly to `pdfjs` so it may be any type accepted by `pdfjs` for a document source. |
 | tileConfiguration | `TileConfiguration` | R | Set the tile configuration.  Leave unset for "continuous" pages. |
