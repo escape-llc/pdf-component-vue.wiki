@@ -47,7 +47,7 @@ Demonstrates:
 
 ### Page Management Demo
 
-![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/1eabe935-182b-4288-9e82-de53274dd1a2)
+![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/e31c9cb8-52f6-490d-a622-30112bd7be7a)
 
 Demonstrates:
 
