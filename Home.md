@@ -36,7 +36,7 @@ Demonstrates:
 
 ### Tile Navigation Demo
 
-![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/281a397a-0cb9-4123-95c1-5d62e5268030)
+![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/96d5866b-a3c5-4a23-b77a-6dd48169e841)
 
 Demonstrates:
 
