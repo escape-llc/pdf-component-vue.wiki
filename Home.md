@@ -18,7 +18,7 @@ The demo app that is part of the repo presents some common use cases.  Below are
 
 ### Faux Viewer Demo
 
-![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/528e064b-de59-42a3-a872-6b68d4edf744)
+![image](https://github.com/escape-llc/pdf-component-vue/assets/3513926/c9f87951-6921-411d-bac6-3a6fe3b69ffc)
 
 Demonstrates:
 
