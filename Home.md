@@ -60,7 +60,7 @@ Demonstrates:
 
 Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
 
-Package `0.4.0` targets `3.11.174`.
+Packages target `3.11.174`.
 
 [![npm version](https://badge.fury.io/js/pdfjs-dist.svg)](https://badge.fury.io/js/pdfjs-dist)
 
