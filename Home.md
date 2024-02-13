@@ -83,6 +83,9 @@ Depending on factors, we may release a package that has `pdfjs` as a `peerDepend
 * OOTB Resizing via `ResizeObserver`.
 * Be `ref`-free; all interactions are via props and `emit` events.
 * Be on the latest builds of dependencies and toolchain.
+  * `vite` for build and packaging.
+  * `vitest` for unit tests and coverage.
+  * `playwright` for end-to-end tests.
 * High level of unit test coverage.
   * We provide significantly higher coverage and number of tests compared to other authors.
   * We test more than whether the component simply mounts or not.
