@@ -8,6 +8,41 @@ It is important to match the `vue` dependency.  One of the goals is to be on lat
 
 If you are integrating with an older project, check `package.json`.
 
+## `pdfjs` Hosting
+Starting in package `0.7.0` you must `import` the `pdfjs` bundles from your application's scope.  This should happen in the `main.js` or whatever module is bootstrapping your VueJS application.
+
+In that module, you call the `usePdfjs()` function from our package, passing it the resolved modules.  See below.
+
+```
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+import { usePdfjs } from 'pdf-component-vue'
+
+const app = createApp(App)
+
+// import modules from the local bundle
+const bundle = {
+	pdfjs: await import(/* @vite-ignore */new URL("pdfjs-dist/build/pdf.min.mjs", import.meta.url)),
+	viewer: await import(/* @vite-ignore */new URL("pdfjs-dist/web/pdf_viewer.mjs", import.meta.url)),
+	workerUrl: new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url)
+}
+/*
+// import modules from a CDN
+const unpkg = {
+	pdfjs: await import("https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.min.mjs"),
+	viewer: await import("https://unpkg.com/pdfjs-dist@4.0.379/web/pdf_viewer.mjs"),
+	workerUrl: "https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs"
+}
+*/
+
+// provide PDFJS modules to the Application
+usePdfjs(app, bundle)
+
+app.use(router)
+app.mount('#app')
+```
+
 ## `pdfjs` Objects
 
 It is important to **not retain** instances of `pdfjs` objects, especially such that they get "converted" to being _reactive_.  The `vue` proxies do not work correctly with these objects.
