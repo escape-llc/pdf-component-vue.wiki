@@ -43,6 +43,19 @@ app.use(router)
 app.mount('#app')
 ```
 
+The `usePdfjs` function employs the Vue provide/inject mechanism to expose these modules to the rest of your application, and in particular, the `PdfComponent` instances.  If the `inject` is not found, a fatal error is generated, and the component does not render.  You are free to use `inject` in your own components to access the `pdfjs` module.
+
+```
+<script setup>
+import { inject } from "vue"
+...
+import { pdfjsDistSymbol } from "pdf-component-vue";
+const pdfjs = inject(pdfjsDistSymbol)
+const pversion = pdfjs.version
+...
+</script>
+```
+
 ## `pdfjs` Objects
 
 It is important to **not retain** instances of `pdfjs` objects, especially such that they get "converted" to being _reactive_.  The `vue` proxies do not work correctly with these objects.
