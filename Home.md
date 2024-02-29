@@ -13,7 +13,7 @@ npm install pdf-component-vue
 
 This is an up-to-date `pdfjs`-based Vue JS component, primarily for rendering tiles (i.e. PDF pages) in a `grid` or `flex` layout. It is not a (full-blown) viewer, but could be used to make one.
 
-# Important Notice About Hosting `pdfjs`
+## Important Notice About Hosting `pdfjs`
 Starting in package `0.7.0` we are no longer bundling the `pdfjs` packages into our package; this is now your responsibility!
 
 Some benefits:
