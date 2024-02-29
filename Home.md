@@ -72,13 +72,17 @@ Demonstrates:
 
 Many existing components are built on a very old version of `pdfjs` like `2.x`.  We aim to stay current with the `pdfjs` package.
 
-Packages target `3.11.174`.
+Packages up to `0.6.0` target `3.11.174`.
+
+> Starting with package `0.7.0` we no longer target or bundle a specific version of `pdfjs`.  You may use `3.11.174` or any `4.x` version.
 
 [![npm version](https://badge.fury.io/js/pdfjs-dist.svg)](https://badge.fury.io/js/pdfjs-dist)
 
 ### Unbound `pdfjs`
 
 Depending on factors, we may release a package that has `pdfjs` as a `peerDependency` to further reduce package size, and allow you to control what version of `pdfjs` to use and how to deploy it in your application.  Bundling `pdfjs` inside our package accounts for about 3MB, quite a lot!
+
+> Starting with package `0.7.0` this is the only package available.
 
 ## Goals
 
