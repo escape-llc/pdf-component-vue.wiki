@@ -20,6 +20,10 @@ Some benefits:
 * our package is now very tiny.
 * we now operate with version `4.x`, which had `import` issues due to top-level `await`.  Importing these modules from your application's scope provides an appropriate top-level context to `await` in.
 * we will still operate with version `3.x` for those still clinging to SVG rendering, which is removed from `4.x`.
+* you may now reference your `pdfjs` bundles from:
+  * your application bundle
+  * a CDN
+  * copy of `mjs` modules (e.g. via the `public` folder)
 
 ## Demo Pages
 The demo app that is part of the repo presents some common use cases.  Below are sample screen captures.
