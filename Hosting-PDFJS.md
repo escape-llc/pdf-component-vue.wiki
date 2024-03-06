@@ -7,7 +7,15 @@ This provides you with the freedom to:
 * Package `pdfjs` with your bundler, or pull from a CDN.
 
 ## Differences Between v3 and v4
-Unfortunately, when `pdfjs` version 4 came out, the packaging technology changed, and you can no longer import it the same way as in all earlier versions of this package.
+### Operational
+The main operational difference between v4 and v3 is there is _no more SVG Rendering_, it has been removed!
+
+If you are depending on SVG Rendering, use v3 and follow the instructions below for hosting it.
+
+### Packaging
+Unfortunately, when `pdfjs` version 4 came out, the packaging technology changed, and you can no longer import it the same way as in all earlier versions of this package.  This is what ultimately got us to unbundle `pdfjs` from our package.
+
+Another major difference in packaging is that v4 uses `mjs` for file extensions, where v3 uses the `js` file extension.  This is important in URLs.
 
 Since we only care about `vite` based builds, this means that syntactically different code is required to use v4.  Specifically, you must use *dynamic imports* which supports the top-level `await` context required to correctly load the `pdfjs` modules.
 
@@ -17,11 +25,8 @@ In your `main.js` or whatever your entry point is, this is where you initialize 
 The main point to notice is how to import the `pdfjs` modules; use the exact `await import()` syntax shown.
 
 ``````
-import './assets/main.css'
-
 import { createApp } from 'vue'
 import App from './App.vue'
-import router from './router'
 import { usePdfjs } from 'pdf-component-vue'
 
 const app = createApp(App)
@@ -37,10 +42,54 @@ bundle_v4.pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.wo
 // provide PDFJS modules to the Application
 usePdfjs(app, bundle_v4)
 
-app.use(router)
 app.mount('#app')
 ``````
 
 Notice in this example the dreaded `workerSrc` is set in your code.  You may also pass the `workerSrc` to the `usePdfjs` options for the same effect.
 
 Also notice we used the `@vite-ignore` control comment; this prevents `vite` from complaining about the dynamic import.
+
+### Hosting v4 from CDN
+If your application is not making use of `pdfjs` at all, you have the option of importing it from a CDN, so it is not part of your bundle.  The only difference is you provide a complete URL in the options.
+
+``````
+...
+// import v4 modules from a CDN
+const unpkg_v4 = {
+	pdfjs: await import("https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.min.mjs"),
+	viewer: await import("https://unpkg.com/pdfjs-dist@4.0.379/web/pdf_viewer.mjs"),
+	workerSrc: "https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs"
+}
+...
+// provide PDFJS modules to the Application
+usePdfjs(app, unpkg_v4)
+``````
+
+In this example we chose `unpkg.com`.
+
+## Hosting in `pdfjs` v3
+This uses the "static" `import` syntax we know and love.
+
+``````
+import { createApp } from 'vue'
+import App from './App.vue'
+import { usePdfjs } from '../lib'
+
+const app = createApp(App)
+
+// PDFJS v3 must configure like this
+import * as pdfjs from "pdfjs-dist/build/pdf.min.js";
+import * as viewer from "pdfjs-dist/web/pdf_viewer.js";
+const bundle_v3 = {
+	pdfjs,
+	viewer,
+	workerSrc: new URL("pdfjs-dist/build/pdf.worker.min.js", import.meta.url)
+}
+// provide PDFJS modules to the Application
+usePdfjs(app, bundle_v3)
+
+app.mount('#app')
+
+``````
+
+Other than syntax, the setup is the same.  This example shows passing the `workerSrc` into the `usePdfjs` function.
