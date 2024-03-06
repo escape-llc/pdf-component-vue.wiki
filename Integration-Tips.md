@@ -11,37 +11,7 @@ If you are integrating with an older project, check `package.json`.
 ## `pdfjs` Hosting
 Starting in package `0.7.0` you must `import` the `pdfjs` bundles from your application's scope.  This should happen in the `main.js` or whatever module is bootstrapping your VueJS application.
 
-In that module, you call the `usePdfjs()` function from our package, passing it the resolved modules.  See below.
-
-```
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
-import { usePdfjs } from 'pdf-component-vue'
-
-const app = createApp(App)
-
-// import modules from the local bundle
-const bundle = {
-	pdfjs: await import(/* @vite-ignore */new URL("pdfjs-dist/build/pdf.min.mjs", import.meta.url)),
-	viewer: await import(/* @vite-ignore */new URL("pdfjs-dist/web/pdf_viewer.mjs", import.meta.url)),
-	workerUrl: new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url)
-}
-/*
-// import modules from a CDN
-const unpkg = {
-	pdfjs: await import("https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.min.mjs"),
-	viewer: await import("https://unpkg.com/pdfjs-dist@4.0.379/web/pdf_viewer.mjs"),
-	workerUrl: "https://unpkg.com/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs"
-}
-*/
-
-// provide PDFJS modules to the Application
-usePdfjs(app, bundle)
-
-app.use(router)
-app.mount('#app')
-```
+In that module, you call the `usePdfjs()` function from our package, passing it the resolved modules.  See the hosting page for details.
 
 The `usePdfjs` function employs the Vue provide/inject mechanism to expose these modules to the rest of your application, and in particular, the `PdfComponent` instances.  If the `inject` is not found, a fatal error is generated, and the component does not render.  You are free to use `inject` in your own components to access the `pdfjs` module.
 
