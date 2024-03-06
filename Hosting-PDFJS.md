@@ -17,9 +17,11 @@ Unfortunately, when `pdfjs` version 4 came out, the packaging technology changed
 
 Another major difference in packaging is that v4 uses `mjs` for file extensions, where v3 uses the `js` file extension.  This is important in URLs.
 
-Since we only care about `vite` based builds, this means that syntactically different code is required to use v4.  Specifically, you must use *dynamic imports* which supports the top-level `await` context required to correctly load the `pdfjs` modules.
+Since we only support `vite` builds, this means that syntactically different code is required to use v4.  Specifically, you must use *dynamic imports* which supports the top-level `await` context required to correctly load the `pdfjs` modules.
 
-## Hosting in `pdfjs` v4
+> If you are not using `vite` the syntax for dynamic imports and referring to local bundles may be different.  Consult your tooling documentation.
+
+## Hosting `pdfjs` v4
 In your `main.js` or whatever your entry point is, this is where you initialize things.
 
 The main point to notice is how to import the `pdfjs` modules; use the exact `await import()` syntax shown.
@@ -67,7 +69,10 @@ usePdfjs(app, unpkg_v4)
 
 In this example we chose `unpkg.com`.
 
-## Hosting in `pdfjs` v3
+## Hosting from `public`
+You also have the option of including the `pdfjs` bundled modules in your `public` folder, and accessing them by "absolute" URL ("/pdf.min.mjs") in your application, the same way as a CDN.
+
+## Hosting `pdfjs` v3
 This uses the "static" `import` syntax we know and love.
 
 ``````
