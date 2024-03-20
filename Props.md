@@ -23,9 +23,13 @@ The overall DOM hierarchy is:
 * Document Container
   * Pre-page slot
   * Page Container
-    * Canvas Layer (`HOT`,`WARM`)
-    * Text Layer (`HOT` and `textLayer`)
-    * Annotation Layer (`HOT` and `annotationLayer`)
+    * `HOT` page
+      * Canvas Layer
+      * Text Layer (`textLayer`)
+      * Annotation Layer (`annotationLayer`)
+    * `WARM` page
+      * Placeholder container
+        * Placeholder slot (starting `0.7.0`)
     * Page-overlay slot
   * Post-page slot
 
@@ -66,4 +70,5 @@ The Scroll handling may cause pages to transition to the `HOT` zone, which in tu
 | pageContainerClass | String, Object, Array, Function |   | The CSS class(es) to apply to each page container element.  If `Function` it is passed the page info.  You must use `:deep` with scoped CSS. This property has the same semantics as the `:class` property.  If `Function` it may return any value compatible with `:class` semantics. |
 | canvasClass | String |   | The CSS class(es) to apply to the `pdfjs` rendering layers. |
 | textLayerClass | String |   | The CSS class(es) to apply to the `pdfjs` rendering layers. |
-| annotationLayerClass | String |   | The CSS class(es) to apply to the `pdfjs` rendering layers.  You are responsible for styling these so they directly overlay each other.  You must use `:deep` with scoped CSS. |
+| annotationLayerClass | String |   | The CSS class(es) to apply to the `pdfjs` rendering layers.<br>You are responsible for styling these so they directly overlay each other.  You must use `:deep` with scoped CSS. |
+| placeholderClass | String |   | The CSS class(es) to apply to the placeholder container.  Falls back to `canvasClass`.<br>Added in `0.7.0` |
