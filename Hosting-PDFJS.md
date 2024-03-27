@@ -22,7 +22,7 @@ Since we only support `vite` builds, this means that syntactically different cod
 > If you are not using `vite` the syntax for dynamic imports and referring to local bundles may be different.  Consult your tooling documentation.
 
 ## Viewer Module
-If you wish to forgo Annotation Layer support to save resources, you may omit loading the `pdfjs-dist/web` module and pass `undefined`.
+If you wish to forgo Annotation Layer support to save resources, you may omit loading the `pdfjs-dist/web` module and pass `undefined` in the options to `usePdfjs` (see below).
 
 ## Hosting `pdfjs` v4
 In your `main.js` or whatever your entry point is, this is where you initialize things.
