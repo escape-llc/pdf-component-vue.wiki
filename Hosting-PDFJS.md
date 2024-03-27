@@ -21,6 +21,9 @@ Since we only support `vite` builds, this means that syntactically different cod
 
 > If you are not using `vite` the syntax for dynamic imports and referring to local bundles may be different.  Consult your tooling documentation.
 
+## Viewer Module
+If you wish to forgo Annotation Layer support to save resources, you may omit loading the `pdfjs-dist/web` module and pass `undefined`.
+
 ## Hosting `pdfjs` v4
 In your `main.js` or whatever your entry point is, this is where you initialize things.
 
@@ -69,8 +72,11 @@ usePdfjs(app, unpkg_v4)
 
 In this example we chose `unpkg.com`.
 
-## Hosting from `public`
+### Hosting from `public`
 You also have the option of including the `pdfjs` bundled modules in your `public` folder, and accessing them by "absolute" URL ("/pdf.min.mjs") in your application, the same way as a CDN.
+
+### Canvas Fallback
+If you attempt to use the `SVG` Render Mode when hosting v4, the component silently uses `CANVAS` mode, because `SVG` is not supported.
 
 ## Hosting `pdfjs` v3
 This uses the "static" `import` syntax we know and love.
