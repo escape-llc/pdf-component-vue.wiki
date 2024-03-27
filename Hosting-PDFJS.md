@@ -55,7 +55,7 @@ Notice in this example the dreaded `workerSrc` is set in your code.  You may als
 Also notice we used the `@vite-ignore` control comment; this prevents `vite` from complaining about the dynamic import.
 
 ### Hosting v4 from CDN
-If your application is not making use of `pdfjs` at all, you have the option of importing it from a CDN, so it is not part of your bundle.  The only difference is you provide a complete URL in the options.
+If your application code is not directly using `pdfjs`, you have the option of importing it from a CDN, so it is not part of your bundle.  The only difference is you provide a complete URL in the options.
 
 ``````
 ...
