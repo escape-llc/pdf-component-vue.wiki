@@ -78,7 +78,7 @@ This uses the "static" `import` syntax we know and love.
 ``````
 import { createApp } from 'vue'
 import App from './App.vue'
-import { usePdfjs } from '../lib'
+import { usePdfjs } from 'pdf-component-vue'
 
 const app = createApp(App)
 
