@@ -114,4 +114,4 @@ app.mount('#app')
 
 Other than syntax, the setup is the same.  This example shows passing the `workerSrc` into the `usePdfjs` function.
 
-> You may call the `usePdfjs` function directly, or pass it to the `Vue.app.use()` function with the same effect.
+> You may call the `usePdfjs` function directly, or pass it to the `App.use()` function with the same effect.
