@@ -78,6 +78,15 @@ You also have the option of including the `pdfjs` bundled modules in your `publi
 ### Canvas Fallback
 If you attempt to use the `SVG` Render Mode when hosting v4, the component silently uses `CANVAS` mode, because `SVG` is not supported.
 
+### Hosting `v4.1.x` and Higher
+Starting with this version, the `workerSrc` property is now forced to be a `string`; you may no longer pass in a URL.
+
+The fix here is straightforward:
+
+``````
+bundle_v4.pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+``````
+
 ## Hosting `pdfjs` v3
 This uses the "static" `import` syntax we know and love.
 
