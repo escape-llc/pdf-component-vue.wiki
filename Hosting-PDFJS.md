@@ -45,7 +45,7 @@ const bundle_v4 = {
 bundle_v4.pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url);
 
 // provide PDFJS modules to the Application
-usePdfjs(app, bundle_v4)
+app.use(usePdfjs, bundle_v4)
 
 app.mount('#app')
 ``````
@@ -67,7 +67,7 @@ const unpkg_v4 = {
 }
 ...
 // provide PDFJS modules to the Application
-usePdfjs(app, unpkg_v4)
+app.use(usePdfjs, bundle_v4)
 ``````
 
 In this example we chose `unpkg.com`.
@@ -106,10 +106,12 @@ const bundle_v3 = {
 	workerSrc: new URL("pdfjs-dist/build/pdf.worker.min.js", import.meta.url)
 }
 // provide PDFJS modules to the Application
-usePdfjs(app, bundle_v3)
+app.use(usePdfjs, bundle_v3)
 
 app.mount('#app')
 
 ``````
 
 Other than syntax, the setup is the same.  This example shows passing the `workerSrc` into the `usePdfjs` function.
+
+> You may call the `usePdfjs` function directly, or pass it to the `Vue.app.use()` function with the same effect.
